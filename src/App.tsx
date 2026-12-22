@@ -5,13 +5,13 @@ import Login from "./components/Login";
 import { Todo } from "./todo.model";
 import { CountUp } from "./components/CountUp";
 
+const API = process.env.REACT_APP_API_URL || "http://localhost:3001";
+
 const App: React.FC = () => {
   const [todos, setTodos] = useState<Todo[]>([]); //by todo.model.ts
   const [token, setToken] = useState<string | null>(
-    localStorage.getItem("jwt")
+    localStorage.getItem("jwt"),
   );
-
-  const API = process.env.REACT_APP_API_URL || "http://localhost:3001";
 
   useEffect(() => {
     const headers: Record<string, string> = {};
@@ -37,7 +37,9 @@ const App: React.FC = () => {
   }, [token]);
 
   const todoAddHandler = async (text: string) => {
-    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
     if (token) headers["Authorization"] = `Bearer ${token}`;
 
     const res = await fetch(`${API}/todos`, {
@@ -61,11 +63,24 @@ const App: React.FC = () => {
   return (
     <div className="App">
       {!token ? (
-        <Login onLogin={(t: string) => { setToken(t); localStorage.setItem("jwt", t); }} />
+        <Login
+          onLogin={(t: string) => {
+            setToken(t);
+            localStorage.setItem("jwt", t);
+          }}
+        />
       ) : (
         <>
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-            <button className="secondary-btn logout-btn" onClick={() => { setToken(null); localStorage.removeItem("jwt"); }}>Logout</button>
+          <div style={{ display: "flex", justifyContent: "flex-end" }}>
+            <button
+              className="secondary-btn logout-btn"
+              onClick={() => {
+                setToken(null);
+                localStorage.removeItem("jwt");
+              }}
+            >
+              Logout
+            </button>
           </div>
           <NewTodo onAddTodo={todoAddHandler} />
         </>
