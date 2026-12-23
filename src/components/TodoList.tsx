@@ -9,7 +9,11 @@ interface TodoListProps {
 const TodoList: React.FC<TodoListProps> = (props) => {
   return (
     <div>
-      {props.items.length === 0 && <div style={{padding: '1rem', color: '#64748B'}}>No tasks yet — add your first task!</div>}
+      {props.items.length === 0 && (
+        <div style={{ padding: "1rem", color: "#64748B" }}>
+          No tasks yet — add your first task!
+        </div>
+      )}
       <div className="stats">
         <div className="stat">
           <div className="stat-label">Total tasks</div>
@@ -37,7 +41,9 @@ const TodoList: React.FC<TodoListProps> = (props) => {
           </li>
         ))}
       </ul>
-      <div className="footer">Built with React · Node.js · PostgreSQL · AWS EC2</div>
+      <div className="footer">
+        Built with React · NestJS · Prisma · PostgreSQL (Neon) · Vercel · Render
+      </div>
     </div>
   );
 };

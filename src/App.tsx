@@ -14,8 +14,13 @@ const App: React.FC = () => {
   );
 
   useEffect(() => {
-    const headers: Record<string, string> = {};
-    if (token) headers["Authorization"] = `Bearer ${token}`;
+    if (!token) {
+      setTodos([]);
+      return;
+    }
+    const headers: Record<string, string> = {
+      Authorization: `Bearer ${token}`,
+    };
     fetch(`${API}/todos`, { headers })
       .then(async (res) => {
         if (res.status === 401) {
